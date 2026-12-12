@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>DigiScale · Agence digitale</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f8f6f2;--bg2:#fff;--bg3:#f3f0e9;--card:rgba(255,255,255,.7);--text:#071A3D;--muted:#4a4a5a;--gold:#D4A017;--night:#071A3D;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0b1220;--bg2:#101a2e;--bg3:#0d1526;--card:rgba(255,255,255,.06);--text:#e8ecf5;--muted:#a9b4c9}}
+:root[data-theme="dark"]{--bg:#0b1220;--bg2:#101a2e;--bg3:#0d1526;--card:rgba(255,255,255,.06);--text:#e8ecf5;--muted:#a9b4c9}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Poppins','Cairo',sans-serif;background:var(--bg);color:var(--text);overflow-x:hidden}
+html[lang="ar"] body{font-family:'Cairo','Poppins',sans-serif}
+a{text-decoration:none;color:inherit}
+nav{position:fixed;top:0;inset-inline:0;z-index:50;display:flex;justify-content:space-between;align-items:center;padding:.7rem 1.2rem;padding-top:calc(.7rem + env(safe-area-inset-top,0px));background:rgba(7,26,61,.88);backdrop-filter:blur(10px);color:#fff}
+nav .logo{font-weight:700;font-size:1.3rem;color:var(--gold)}
+nav .links{display:flex;gap:1.4rem;font-size:.9rem}
+nav .links a:hover{color:var(--gold)}
+#langBtn{background:var(--gold);color:#071A3D;border:0;border-radius:40px;padding:.4rem 1rem;font-weight:700;cursor:pointer;font-family:inherit}
+@media(max-width:700px){nav .links{display:none}}
+.btn{display:inline-block;padding:.9rem 2.2rem;border-radius:60px;font-weight:600;transition:.3s;font-family:inherit}
+.btn-gold{background:linear-gradient(145deg,#D4A017,#b8860b);color:#fff;box-shadow:0 12px 24px -12px rgba(212,160,23,.5)}
+.btn-gold:hover{transform:translateY(-4px)}
+.btn-out{border:1.5px solid var(--gold);color:var(--gold)}
+.btn-out:hover{background:var(--gold);color:#071A3D;transform:translateY(-4px)}
+.hero{min-height:100vh;display:flex;align-items:center;justify-content:center;position:relative;text-align:center;background:radial-gradient(circle at 20% 30%,#0c2a5a,#071A3D 80%);padding:6rem 1.5rem 2rem;overflow:hidden;color:#fff}
+#pc{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.hero-in{position:relative;z-index:2;max-width:880px}
+.brand{font-size:3rem;font-weight:700;background:linear-gradient(90deg,#D4A017,#f5d742);-webkit-background-clip:text;background-clip:text;color:transparent;margin-bottom:.2rem}
+.tag{font-family:'Cairo',sans-serif;color:rgba(255,255,255,.7);margin-bottom:1.5rem}
+.hero h1{font-size:clamp(2.2rem,7vw,4.2rem);line-height:1.2;margin-bottom:1rem}
+.hero h1 span,.st span{color:var(--gold)}
+.hero p{color:rgba(255,255,255,.8);max-width:680px;margin:0 auto 2.2rem;line-height:1.7;font-weight:300}
+.btns{display:flex;flex-wrap:wrap;gap:1rem;justify-content:center}
+section{padding:4.5rem 1.5rem}
+.wrap{max-width:1100px;margin:0 auto}
+.st{font-size:clamp(1.9rem,5vw,2.7rem);font-weight:700;text-align:center;margin-bottom:.8rem}
+.ss{text-align:center;color:var(--muted);max-width:600px;margin:0 auto 2.5rem}
+.grid{display:grid;gap:1.6rem}
+.g4{grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.g5{grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}
+.g6{grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.card{background:var(--card);border:1px solid rgba(212,160,23,.2);border-radius:28px;padding:2rem 1.6rem;transition:.3s}
+.card:hover{transform:translateY(-8px);border-color:var(--gold);box-shadow:0 24px 40px -20px rgba(212,160,23,.4)}
+.ic{font-size:2.6rem;margin-bottom:.8rem}
+.card h4{font-size:1.3rem;margin-bottom:.4rem}
+.card p{color:var(--muted);line-height:1.6}
+.stats{text-align:center}
+.num{font-size:3.2rem;font-weight:700;color:var(--gold)}
+.step{border-inline-start:6px solid var(--gold);border-radius:28px}
+.step .n{font-size:2.2rem;font-weight:800;color:var(--gold);opacity:.45}
+.port{height:200px;display:flex;align-items:center;justify-content:center;gap:.8rem;font-weight:500}
+.q{font-style:italic}
+.q small{display:block;margin-top:1rem;font-style:normal;font-weight:600}
+.contact{display:flex;flex-wrap:wrap;gap:1.6rem;justify-content:center;margin-bottom:2rem}
+footer{background:var(--night);color:rgba(255,255,255,.7);padding:2.5rem 1.5rem 1.5rem;padding-bottom:calc(1.5rem + env(safe-area-inset-bottom,0px))}
+footer .row{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:1.2rem;max-width:1100px;margin:0 auto}
+footer a:hover{color:var(--gold)}
+.copy{text-align:center;border-top:1px solid rgba(255,255,255,.12);margin-top:1.5rem;padding-top:1.2rem;font-size:.85rem}
+.rv{opacity:0;transform:translateY(24px);transition:.7s}
+.rv.on{opacity:1;transform:none}
+</style>
+</head>
+<body>
+<nav>
+  <span class="logo">DigiScale</span>
+  <div class="links"><a href="#home" data-i="n1"></a><a href="#services" data-i="n2"></a><a href="#portfolio" data-i="n3"></a><a href="#contact" data-i="n4"></a></div>
+  <button id="langBtn" type="button">العربية</button>
+</nav>
+
+<header class="hero" id="home">
+  <canvas id="pc"></canvas>
+  <div class="hero-in">
+    <div class="brand">DigiScale</div>
+    <div class="tag">بوابتكم نحو التميز الرقمي</div>
+    <h1 data-i="h1"></h1>
+    <p data-i="hp"></p>
+    <div class="btns"><a href="#contact" class="btn btn-gold" data-i="b1"></a><a href="#services" class="btn btn-out" data-i="b2"></a></div>
+  </div>
+</header>
+
+<section id="services"><div class="wrap">
+  <h2 class="st rv" data-i="t1"></h2><p class="ss rv" data-i="s1"></p>
+  <div class="grid g4">
+    <div class="card rv"><div class="ic">🌐</div><h4 data-i="sv1"></h4><p data-i="sd1"></p></div>
+    <div class="card rv"><div class="ic">🛒</div><h4 data-i="sv2"></h4><p data-i="sd2"></p></div>
+    <div class="card rv"><div class="ic">📱</div><h4 data-i="sv3"></h4><p data-i="sd3"></p></div>
+    <div class="card rv"><div class="ic">💼</div><h4 data-i="sv4"></h4><p data-i="sd4"></p></div>
+  </div>
+</div></section>
+
+<section style="background:var(--bg2)"><div class="wrap">
+  <h2 class="st rv" data-i="t2"></h2>
+  <div class="grid g5 stats" style="margin-top:2rem">
+    <div class="rv"><div class="num" dir="ltr">+150</div><div data-i="k1"></div></div>
+    <div class="rv"><div class="num" dir="ltr">98%</div><div data-i="k2"></div></div>
+    <div class="rv"><div class="num" dir="ltr">24/7</div><div data-i="k3"></div></div>
+    <div class="rv"><div class="num" dir="ltr">100%</div><div data-i="k4"></div></div>
+  </div>
+</div></section>
+
+<section id="process"><div class="wrap">
+  <h2 class="st rv" data-i="t3"></h2>
+  <div class="grid g6" style="margin-top:2rem">
+    <div class="card step rv"><div class="n">01</div><h5 data-i="p1"></h5><p data-i="pd1"></p></div>
+    <div class="card step rv"><div class="n">02</div><h5 data-i="p2"></h5><p data-i="pd2"></p></div>
+    <div class="card step rv"><div class="n">03</div><h5 data-i="p3"></h5><p data-i="pd3"></p></div>
+    <div class="card step rv"><div class="n">04</div><h5 data-i="p4"></h5><p data-i="pd4"></p></div>
+    <div class="card step rv"><div class="n">05</div><h5 data-i="p6"></h5><p data-i="pd6"></p></div>
+    <div class="card step rv"><div class="n">06</div><h5 data-i="p5"></h5><p data-i="pd5"></p></div>
+  </div>
+</div></section>
+
+<section id="portfolio" style="background:var(--bg2)"><div class="wrap">
+  <h2 class="st rv" data-i="t4"></h2><p class="ss rv" data-i="s4"></p>
+  <div class="grid g4">
+    <div class="card port rv"><span class="ic" style="margin:0">💻</span><span data-i="w1"></span></div>
+    <div class="card port rv"><span class="ic" style="margin:0">🏬</span><span data-i="w2"></span></div>
+    <div class="card port rv"><span class="ic" style="margin:0">📲</span><span data-i="w3"></span></div>
+    <div class="card port rv"><span class="ic" style="margin:0">📊</span><span data-i="w4"></span></div>
+  </div>
+</div></section>
+
+<section style="background:var(--bg3)"><div class="wrap">
+  <h2 class="st rv" data-i="t5"></h2>
+  <div class="grid g3" style="margin-top:2rem">
+    <div class="card q rv">❝ <span data-i="q1"></span><small>— H. Benali</small></div>
+    <div class="card q rv">❝ <span data-i="q2"></span><small>— S. Khelil</small></div>
+    <div class="card q rv">❝ <span data-i="q3"></span><small>— M. Lounis</small></div>
+  </div>
+</div></section>
+
+<section id="contact" style="background:var(--bg2)"><div class="wrap" style="max-width:860px">
+  <h2 class="st rv" data-i="t6"></h2>
+  <div class="card rv" style="text-align:center;margin-top:2rem">
+    <div class="contact">
+      <div>✉️ <b dir="ltr">slimou1991@gmail.com</b></div>
+      <div>📞 <b dir="ltr">+213 799 97 12 33</b></div>
+      <div>🌍 <b dir="ltr">digiscale-dz.com</b></div>
+    </div>
+    <a href="mailto:slimou1991@gmail.com" class="btn btn-gold" data-i="b3"></a>
+  </div>
+</div></section>
+
+<footer>
+  <div class="row">
+    <div><div style="font-weight:700;font-size:1.6rem;color:var(--gold)">DigiScale</div><div style="font-family:'Cairo',sans-serif;font-size:.9rem">بوابتكم نحو التميز الرقمي</div></div>
+    <div style="display:flex;gap:1.5rem;flex-wrap:wrap"><a href="#home" data-i="n1"></a><a href="#services" data-i="n2"></a><a href="#portfolio" data-i="n3"></a><a href="#contact" data-i="n4"></a></div>
+  </div>
+  <div class="copy" data-i="cp"></div>
+</footer>
+
+<script>
+const T={
+fr:{n1:"Accueil",n2:"Services",n3:"Portfolio",n4:"Contact",
+h1:"Accélérez votre <span>croissance</span> digitale",
+hp:"Nous créons des sites web d’exception, des boutiques e-commerce performantes et des stratégies marketing qui génèrent des résultats.",
+b1:"✈️ Demander un devis",b2:"Découvrir nos services →",
+t1:"Nos <span>services</span>",s1:"Des solutions sur mesure, conçues pour propulser votre marque vers l’excellence.",
+sv1:"Sites vitrines",sd1:"Des sites élégants, rapides et optimisés SEO.",
+sv2:"E-commerce",sd2:"Boutiques Shopify, WooCommerce et solutions sur mesure.",
+sv3:"Marketing digital",sd3:"Facebook Ads · Instagram Ads · TikTok Ads · Google Ads",
+sv4:"Consulting",sd4:"Transformation digitale et accompagnement stratégique.",
+t2:"Pourquoi <span>DigiScale</span>",k1:"Projets réalisés",k2:"Clients satisfaits",k3:"Support",k4:"Design sur mesure",
+t3:"Notre <span>processus</span>",
+p1:"Analyse",pd1:"Écoute & audit",p2:"Design UX/UI",pd2:"Maquettes haute fidélité",p3:"Développement",pd3:"Code robuste & fluide",p4:"Lancement",pd4:"Déploiement serein",p5:"Suivi",pd5:"Optimisation continue",p6:"Formation",pd6:"En français et en arabe",
+t4:"Notre <span>portfolio</span>",s4:"Quelques réalisations qui parlent d’elles-mêmes.",
+w1:"Site vitrine",w2:"E-commerce",w3:"App mobile",w4:"Dashboard",
+t5:"Ils nous <span>font confiance</span>",
+q1:"Un accompagnement premium, résultat au-delà de nos attentes.",
+q2:"DigiScale a transformé notre présence en ligne. 100 % recommandé.",
+q3:"La meilleure agence digitale avec qui j’ai travaillé.",
+t6:"Contactez-<span>nous</span>",b3:"✈️ Écrivez-nous",
+cp:"© 2026 DigiScale — Tous droits réservés."},
+ar:{n1:"الرئيسية",n2:"خدماتنا",n3:"أعمالنا",n4:"اتصل بنا",
+h1:"ارتقوا بنموّكم <span>الرقمي</span>",
+hp:"نصمّم مواقع ويب استثنائية ومتاجر إلكترونية عالية الأداء واستراتيجيات تسويق تحقق نتائج حقيقية.",
+b1:"✈️ اطلب عرض سعر",b2:"اكتشف خدماتنا ←",
+t1:"<span>خدماتنا</span>",s1:"حلول مصمَّمة حسب الطلب لدفع علامتكم نحو التميز.",
+sv1:"مواقع تعريفية",sd1:"مواقع أنيقة وسريعة ومحسّنة لمحركات البحث.",
+sv2:"التجارة الإلكترونية",sd2:"متاجر Shopify وWooCommerce وحلول مخصصة.",
+sv3:"التسويق الرقمي",sd3:"إعلانات فيسبوك · إنستغرام · تيك توك · جوجل",
+sv4:"الاستشارات",sd4:"التحول الرقمي والمرافقة الاستراتيجية.",
+t2:"لماذا <span>DigiScale</span>؟",k1:"مشروع منجز",k2:"عملاء راضون",k3:"دعم متواصل",k4:"تصميم حسب الطلب",
+t3:"<span>منهجية</span> عملنا",
+p1:"التحليل",pd1:"الاستماع والتدقيق",p2:"تصميم UX/UI",pd2:"نماذج عالية الدقة",p3:"التطوير",pd3:"برمجة متينة وسلسة",p4:"الإطلاق",pd4:"نشر مطمئن",p5:"المتابعة",pd5:"تحسين مستمر",p6:"التكوين",pd6:"بالعربية والفرنسية",
+t4:"<span>أعمالنا</span>",s4:"بعض الإنجازات التي تتحدث عن نفسها.",
+w1:"موقع تعريفي",w2:"متجر إلكتروني",w3:"تطبيق جوال",w4:"لوحة قيادة",
+t5:"<span>يثقون بنا</span>",
+q1:"مرافقة راقية ونتائج فاقت توقعاتنا.",
+q2:"حوّلت DigiScale حضورنا على الإنترنت. أنصح بها بنسبة 100%.",
+q3:"أفضل وكالة رقمية تعاملت معها.",
+t6:"<span>اتصلوا</span> بنا",b3:"✈️ راسلنا",
+cp:"© 2026 DigiScale — جميع الحقوق محفوظة."}
+};
+function setLang(l){
+  const d=T[l];
+  document.querySelectorAll('[data-i]').forEach(e=>{e.innerHTML=d[e.dataset.i]});
+  document.documentElement.lang=l;
+  document.documentElement.dir=l==='ar'?'rtl':'ltr';
+  document.getElementById('langBtn').textContent=l==='ar'?'Français':'العربية';
+  document.title=l==='ar'?'DigiScale · وكالة رقمية':'DigiScale · Agence digitale';
+  try{localStorage.setItem('lang',l)}catch(e){}
+}
+let cur='fr';
+try{cur=localStorage.getItem('lang')==='ar'?'ar':(navigator.language||'').startsWith('ar')&&!localStorage.getItem('lang')?'ar':'fr'}catch(e){}
+setLang(cur);
+document.getElementById('langBtn').onclick=()=>{cur=cur==='fr'?'ar':'fr';setLang(cur)};
+
+const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('on');io.unobserve(x.target)}}),{threshold:.1});
+document.querySelectorAll('.rv').forEach(e=>io.observe(e));
+
+(function(){
+  const c=document.getElementById('pc'),x=c.getContext('2d');let w,h;const P=[];
+  function rs(){const r=c.parentElement.getBoundingClientRect();c.width=w=r.width;c.height=h=r.height}
+  addEventListener('resize',rs);rs();
+  for(let i=0;i<70;i++)P.push({x:Math.random()*w,y:Math.random()*h,s:2+Math.random()*4,vx:(Math.random()-.5)*.4,vy:(Math.random()-.5)*.4,a:.3+Math.random()*.5});
+  (function f(){x.clearRect(0,0,w,h);P.forEach(p=>{x.beginPath();x.arc(p.x,p.y,p.s,0,6.283);x.fillStyle='rgba(212,160,23,'+p.a+')';x.fill();p.x+=p.vx;p.y+=p.vy;if(p.x<0)p.x=w;if(p.x>w)p.x=0;if(p.y<0)p.y=h;if(p.y>h)p.y=0});requestAnimationFrame(f)})();
+})();
+</script>
+</body>
+</html>
